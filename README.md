@@ -3,8 +3,8 @@
 
 > Allows macros to be created by moving `Node3D` objects instead of writing them manually.
 
-In the context of the **NES Controller workshop**:
-[https://github.com/EloiStree/2026_01_18_gdp_nes_controller_udp/edit/main/README.md](https://github.com/EloiStree/2026_01_18_gdp_nes_controller_udp/edit/main/README.md)
+In the context of the **NES Controller workshop**:  
+https://github.com/EloiStree/2026_01_18_gdp_nes_controller_udp  
 
 And to support fun XR Toolkit learning:
 - [https://docs.godotengine.org/en/latest/tutorials/xr/introducing_xr_tools.html](https://docs.godotengine.org/en/latest/tutorials/xr/introducing_xr_tools.html)
