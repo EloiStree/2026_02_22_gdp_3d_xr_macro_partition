@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dtj5ohhf7wgvt"]
+
+[ext_resource type="Script" uid="uid://cb7awql76lk41" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/macro_start_end_partition_node_points.gd" id="1_2xcg5"]
+[ext_resource type="Script" uid="uid://bi5jmyyheoskg" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/macro_start_partition_node_3d.gd" id="2_rqc6k"]
+[ext_resource type="Script" uid="uid://dfpvcsiamx60x" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/key/macro_text_key.gd" id="3_8qj2m"]
+[ext_resource type="Script" uid="uid://su1mqc2q7i4s" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/macro_end_partition_node_3d.gd" id="3_u2127"]
+[ext_resource type="Script" uid="uid://cv7ceui0xxdg3" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/key/macro_press_release_integer_key.gd" id="4_5vv7r"]
+[ext_resource type="Script" uid="uid://bpscwxvms1g8g" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/key/macro_single_integer_key.gd" id="5_h5yri"]
+[ext_resource type="Script" uid="uid://ce0nbyohnh70m" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/key/macro_callable_key.gd" id="6_inxfa"]
+[ext_resource type="Script" uid="uid://bt7trmqmtieme" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/debug_line/macro_line_between_points.gd" id="8_5vv7r"]
+[ext_resource type="Script" uid="uid://doe1pmhe8t15w" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/macro_partition_timed_start_end_with_childrens.gd" id="9_h5yri"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_muf36"]
+
+[node name="Node3D" type="Node3D" unique_id=1581593082]
+
+[node name="MacroParitionTimedStartEndWithChildrens" type="Node3D" parent="." unique_id=671648463 node_paths=PackedStringArray("start_to_end", "parent_of_childrens_to_overwatch")]
+script = ExtResource("9_h5yri")
+start_to_end = NodePath("MacroStartToEndPartitionNodePoints")
+parent_of_childrens_to_overwatch = [NodePath(".")]
+metadata/_custom_type_script = "uid://doe1pmhe8t15w"
+
+[node name="MacroStartToEndPartitionNodePoints" type="Node" parent="MacroParitionTimedStartEndWithChildrens" unique_id=954535007 node_paths=PackedStringArray("start_point", "end_point")]
+script = ExtResource("1_2xcg5")
+start_point = NodePath("../MacroStartPartitionNode3D")
+end_point = NodePath("../MacroStartPartitionNode3D/MacroEndPartitionNode3D")
+metadata/_custom_type_script = "uid://cb7awql76lk41"
+
+[node name="MacroStartPartitionNode3D" type="Node3D" parent="MacroParitionTimedStartEndWithChildrens" unique_id=1200974179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66109335, 0.43299222, -0.5638659)
+script = ExtResource("2_rqc6k")
+metadata/_custom_type_script = "uid://bi5jmyyheoskg"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D" unique_id=480417229]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("SphereMesh_muf36")
+
+[node name="ChildrenNode3D" type="Node3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D" unique_id=2114682158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66109335, 0.7109697, -0.36167043)
+
+[node name="MacroTextKey" type="Node3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/ChildrenNode3D" unique_id=641557181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19551754, -0.27996624, 0.27298057)
+script = ExtResource("3_8qj2m")
+metadata/_custom_type_script = "uid://dfpvcsiamx60x"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/ChildrenNode3D/MacroTextKey" unique_id=1744786004]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+mesh = SubResource("SphereMesh_muf36")
+
+[node name="MacroPressReleaseIntegerKey" type="Node3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/ChildrenNode3D" unique_id=43474086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29256922)
+script = ExtResource("4_5vv7r")
+metadata/_custom_type_script = "uid://cv7ceui0xxdg3"
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/ChildrenNode3D/MacroPressReleaseIntegerKey" unique_id=1936827748]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+mesh = SubResource("SphereMesh_muf36")
+
+[node name="MacroSingleIntegerKey" type="Node3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/ChildrenNode3D" unique_id=2112631862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.70909125)
+script = ExtResource("5_h5yri")
+metadata/_custom_type_script = "uid://bpscwxvms1g8g"
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/ChildrenNode3D/MacroSingleIntegerKey" unique_id=1752893902]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+mesh = SubResource("SphereMesh_muf36")
+
+[node name="MacroCallableKey" type="Node3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/ChildrenNode3D" unique_id=2098002924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.91130406)
+script = ExtResource("6_inxfa")
+metadata/_custom_type_script = "uid://ce0nbyohnh70m"
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/ChildrenNode3D/MacroCallableKey" unique_id=504525174]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+mesh = SubResource("SphereMesh_muf36")
+
+[node name="MacroEndPartitionNode3D" type="Node3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D" unique_id=290601668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66109335, 0.62186444, -1.9162674)
+script = ExtResource("3_u2127")
+metadata/_custom_type_script = "uid://su1mqc2q7i4s"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/MacroEndPartitionNode3D" unique_id=1357182528]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("SphereMesh_muf36")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1262662577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7425816)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1801938066]
+transform = Transform3D(1, 0, 0, 0, 0.66521734, 0.7466498, 0, -0.7466498, 0.66521734, 0, 1.8320282, 0)
+
+[node name="MacroLineBetweenPoints" type="MeshInstance3D" parent="." unique_id=1175182858 node_paths=PackedStringArray("point_a", "point_b")]
+script = ExtResource("8_5vv7r")
+point_a = NodePath("../MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D")
+point_b = NodePath("../MacroParitionTimedStartEndWithChildrens/MacroStartPartitionNode3D/MacroEndPartitionNode3D")
+radius = 0.01
+radial_segments = 5
+color = Color(0.90526885, 3.3450872e-06, 1.1551381e-06, 1)
+metadata/_custom_type_script = "uid://bt7trmqmtieme"

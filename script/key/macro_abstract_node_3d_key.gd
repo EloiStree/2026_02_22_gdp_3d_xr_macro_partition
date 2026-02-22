@@ -1,0 +1,1 @@
+class_name MacroAbstractKeyNode3D extends Node3D

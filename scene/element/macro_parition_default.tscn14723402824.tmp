@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cja8ysbysdo8c"]
+
+[ext_resource type="Script" uid="uid://doe1pmhe8t15w" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/macro_partition_timed_start_end_with_childrens.gd" id="1_6htaj"]
+[ext_resource type="Script" uid="uid://cb7awql76lk41" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/macro_start_end_partition_node_points.gd" id="2_imwcy"]
+[ext_resource type="Script" uid="uid://bi5jmyyheoskg" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/macro_start_partition_node_3d.gd" id="3_px4iy"]
+[ext_resource type="Script" uid="uid://su1mqc2q7i4s" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/macro_end_partition_node_3d.gd" id="4_7uo6w"]
+[ext_resource type="Script" uid="uid://bt7trmqmtieme" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/debug_line/macro_line_between_points.gd" id="5_imwcy"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_muf36"]
+
+[node name="MacroParitionDefault" type="Node3D" unique_id=366837426 node_paths=PackedStringArray("start_to_end", "parent_of_childrens_to_overwatch")]
+script = ExtResource("1_6htaj")
+start_to_end = NodePath("MacroStartToEndPartitionNodePoints")
+parent_of_childrens_to_overwatch = [NodePath(".")]
+metadata/_custom_type_script = "uid://doe1pmhe8t15w"
+
+[node name="MacroStartToEndPartitionNodePoints" type="Node" parent="." unique_id=2078493763 node_paths=PackedStringArray("start_point", "end_point")]
+script = ExtResource("2_imwcy")
+start_point = NodePath("../MacroStartPartitionNode3D")
+end_point = NodePath("../MacroStartPartitionNode3D/MacroEndPartitionNode3D")
+metadata/_custom_type_script = "uid://cb7awql76lk41"
+
+[node name="MacroStartPartitionNode3D" type="Node3D" parent="." unique_id=1556100033]
+script = ExtResource("3_px4iy")
+metadata/_custom_type_script = "uid://bi5jmyyheoskg"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MacroStartPartitionNode3D" unique_id=1456247350]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("SphereMesh_muf36")
+
+[node name="MacroEndPartitionNode3D" type="Node3D" parent="MacroStartPartitionNode3D" unique_id=1985323699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+script = ExtResource("4_7uo6w")
+metadata/_custom_type_script = "uid://su1mqc2q7i4s"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MacroStartPartitionNode3D/MacroEndPartitionNode3D" unique_id=229798589]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("SphereMesh_muf36")
+
+[node name="MacroLineBetweenPoints" type="MeshInstance3D" parent="." unique_id=290301664 node_paths=PackedStringArray("point_a", "point_b")]
+script = ExtResource("5_imwcy")
+point_a = NodePath("../MacroStartPartitionNode3D")
+point_b = NodePath("../MacroStartPartitionNode3D/MacroEndPartitionNode3D")
+radius = 0.01
+radial_segments = 4
+color = Color(1, 0.029999971, 0.029999971, 1)
+metadata/_custom_type_script = "uid://bt7trmqmtieme"
+
+[node name="MeshDebugLocal" type="MeshInstance3D" parent="." unique_id=1289779257]
+
+[node name="MacroLineBetweenPoints" type="MeshInstance3D" parent="MeshDebugLocal" unique_id=1794779986 node_paths=PackedStringArray("point_b")]
+script = ExtResource("5_imwcy")
+point_b = NodePath("..")
+metadata/_custom_type_script = "uid://bt7trmqmtieme"
