@@ -1,10 +1,11 @@
 ```
-git submodule add https://github.com/EloiStree/2026_02_22_gdp_3d_xr_macro_partition.git addons/2026_02_22_gdp_3d_xr_macro_partition
+git submodule add https://github.com/EloiStree/2026_02_22_gdp_3d_macro_partition.git addons/2026_02_22_gdp_3d_macro_partition
 git submodule update --init --recursive
 ```
 
+
 ```
-git clone https://github.com/EloiStree/2026_02_22_gdp_3d_xr_macro_partition.git addons/2026_02_22_gdp_3d_xr_macro_partition
+git clone https://github.com/EloiStree/2026_02_22_gdp_3d_macro_partition.git addons/2026_02_22_gdp_3d_macro_partition
 ```
 
 ---------------------------
