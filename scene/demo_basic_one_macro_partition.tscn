@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dtj5ohhf7wgvt"]
+
+[ext_resource type="PackedScene" uid="uid://cja8ysbysdo8c" path="res://addons/2026_02_22_gdp_3d_macro_partition/scene/element/macro_parition_default.tscn" id="1_muf36"]
+[ext_resource type="Script" uid="uid://cv7ceui0xxdg3" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/key/macro_press_release_integer_key.gd" id="4_5vv7r"]
+[ext_resource type="Texture2D" uid="uid://c052oi13teyq8" path="res://addons/2026_01_18_gdp_nes_controller_udp/assets/2d/xbox/a.png" id="4_u2127"]
+[ext_resource type="Script" uid="uid://bpscwxvms1g8g" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/key/macro_single_integer_key.gd" id="5_h5yri"]
+[ext_resource type="Script" uid="uid://cpn2oyokea1rp" path="res://addons/2026_02_22_gdp_3d_macro_partition/script/key/macro_word_key.gd" id="5_muf36"]
+[ext_resource type="Texture2D" uid="uid://cfg3k1aaeru3y" path="res://addons/2026_01_18_gdp_nes_controller_udp/assets/2d/xbox/b.png" id="6_muf36"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_h5yri"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u2127"]
+
+[node name="Node3D" type="Node3D" unique_id=1581593082]
+
+[node name="MacroParitionDefault" parent="." unique_id=366837426 instance=ExtResource("1_muf36")]
+transform = Transform3D(0.4486016, 0.19222046, 0.8728161, 1.4901161e-08, 0.97659725, -0.21507618, -0.89373183, 0.09648351, 0.43810305, 0.8770216, 0.12752177, -1.6067171)
+
+[node name="Macro" type="Node3D" parent="MacroParitionDefault" unique_id=2114682158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1439619, -0.92553633)
+
+[node name="MacroWordKey" type="Node3D" parent="MacroParitionDefault/Macro" unique_id=641557181]
+transform = Transform3D(1.0000001, 7.450581e-09, 0, 0, 1.0000001, 0, 0, -7.450581e-09, 1.0000001, -0.19551766, -1.2109755, 0.47801697)
+script = ExtResource("5_muf36")
+word_macro = "ai"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MacroParitionDefault/Macro/MacroWordKey" unique_id=1744786004]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+mesh = SubResource("SphereMesh_h5yri")
+
+[node name="MacroPressReleaseIntegerKey" type="Node3D" parent="MacroParitionDefault/Macro" unique_id=43474086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29256922)
+script = ExtResource("4_5vv7r")
+integer_press_macro = 1300
+integer_release_macro = 2300
+metadata/_custom_type_script = "uid://cv7ceui0xxdg3"
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MacroParitionDefault/Macro/MacroPressReleaseIntegerKey" unique_id=1936827748]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
+mesh = SubResource("SphereMesh_h5yri")
+
+[node name="MacroSingleIntegerKey" type="Node3D" parent="MacroParitionDefault/Macro" unique_id=1233022635]
+script = ExtResource("5_h5yri")
+integer_macro = 42
+metadata/_custom_type_script = "uid://bpscwxvms1g8g"
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MacroParitionDefault/Macro/MacroSingleIntegerKey" unique_id=1752893902]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, -0.70909125)
+mesh = SubResource("SphereMesh_h5yri")
+
+[node name="Sprite3D" type="Sprite3D" parent="MacroParitionDefault/Macro" unique_id=352668065]
+transform = Transform3D(0.059131425, -0.026101844, -0.118520804, 0.026101856, 0.1314905, -0.015935656, 0.118520804, -0.015935661, 0.06264092, 0.032064438, -1.076136, 0.7090373)
+texture = ExtResource("4_u2127")
+script = ExtResource("5_muf36")
+word_macro = "A="
+
+[node name="Sprite3D2" type="Sprite3D" parent="MacroParitionDefault/Macro" unique_id=1185740813]
+transform = Transform3D(0.059131436, -0.026101844, -0.11852081, 0.02610186, 0.13149051, -0.015935656, 0.11852082, -0.015935665, 0.06264093, -0.14042175, -1.1500443, 0.37344193)
+texture = ExtResource("6_muf36")
+script = ExtResource("5_muf36")
+word_macro = "B+"
+
+[node name="Sprite3D3" type="Sprite3D" parent="MacroParitionDefault/Macro" unique_id=842390688]
+transform = Transform3D(0.05913145, -0.02610185, -0.11852081, 0.026101867, 0.13149054, -0.015935658, 0.11852084, -0.01593567, 0.062640935, -0.34959495, -1.2396727, -0.033533096)
+texture = ExtResource("6_muf36")
+script = ExtResource("5_muf36")
+word_macro = "B-"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1262662577]
+transform = Transform3D(1, 0, 0, 0, 0.809714, 0.58682466, 0, -0.58682466, 0.809714, 0, 2.363048, 0.7425816)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1801938066]
+transform = Transform3D(1, 0, 0, 0, 0.66521734, 0.7466498, 0, -0.7466498, 0.66521734, 0, 1.8320282, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1310220894]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+mesh = SubResource("BoxMesh_u2127")
